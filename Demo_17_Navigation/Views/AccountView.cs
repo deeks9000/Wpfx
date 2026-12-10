@@ -16,7 +16,7 @@ public class AccountView : UserControl, INavigableView
         _vm = vm;
         _navigationService = navigationService;
 
-        DataContext = vm;
+        DataContext = _vm;
         Content = Build();
     }
 
@@ -34,7 +34,7 @@ public class AccountView : UserControl, INavigableView
                         x.Margin = ThicknessX(10);
                         x.HorizontalAlignment = HorizontalAlignment.Left;
                         x.VerticalAlignment = VerticalAlignment.Top;
-                   }
+                    }
                 ),
                 TextBlockX(
                     configure: x => {
@@ -44,7 +44,7 @@ public class AccountView : UserControl, INavigableView
                         x.VerticalAlignment = VerticalAlignment.Center;
                         x.FontStyle = FontStyles.Italic;
                         x.SetBinding(TextBlock.TextProperty, BindingX(nameof(_vm.Text)));
-                   }
+                    }
                 ),
                 ButtonX(
                     configure: x => {

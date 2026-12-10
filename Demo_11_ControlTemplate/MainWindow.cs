@@ -31,7 +31,7 @@ public class MainWindow : Window
                         x.Margin = ThicknessX(10);
                         x.Padding = ThicknessX(10);
                         x.HorizontalAlignment = HorizontalAlignment.Left;
-                        x.Background = BrushFromStringX("#88DDFF");
+                        x.Background = StringBrushX("#88DDFF");
                         x.BorderThickness = ThicknessX(0);
                         x.Cursor = Cursors.Hand;
                         x.Template = TryFindResource("AppButtonTemplate") as ControlTemplate ?? x.Template;
@@ -57,7 +57,7 @@ public class MainWindow : Window
                         x.Margin = ThicknessX(10);
                         x.Padding = ThicknessX(10);
                         x.HorizontalAlignment = HorizontalAlignment.Left;
-                        x.Background = BrushFromStringX("#88FFDD");
+                        x.Background = StringBrushX("#88FFDD");
                         x.BorderThickness = ThicknessX(0,0,0,2);
                         x.Cursor = Cursors.Hand;
                         x.Template = BuildButtonTemplate();
@@ -102,7 +102,7 @@ public class MainWindow : Window
                     property: UIElement.IsMouseOverProperty,
                     value: true,
                     setters: [
-                        SetterX(Border.BackgroundProperty, BrushFromStringX("#33aa80"), targetName: "PART_Border"),
+                        SetterX(Border.BackgroundProperty, StringBrushX("#33aa80"), targetName: "PART_Border"),
                         SetterX(Control.ForegroundProperty, Brushes.Black, targetName: "PART_Presenter"),
                     ]
                 ),
@@ -110,7 +110,7 @@ public class MainWindow : Window
                     property: Button.IsPressedProperty,
                     value: true,
                     setters: [
-                        SetterX(Border.BackgroundProperty, BrushFromStringX("#116020"), targetName: "PART_Border"),
+                        SetterX(Border.BackgroundProperty, StringBrushX("#116020"), targetName: "PART_Border"),
                         SetterX(Control.ForegroundProperty, Brushes.White, targetName: "PART_Presenter")
                     ]
                 )

@@ -16,7 +16,7 @@ public class CardView : UserControl, INavigableView
         _vm = vm;
         _navigationService = navigationService;
 
-        DataContext = vm;
+        DataContext = _vm;
         Content = Build();
     }
 

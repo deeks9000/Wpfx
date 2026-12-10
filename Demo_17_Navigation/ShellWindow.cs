@@ -38,23 +38,28 @@ public class ShellWindow : Window
                 x.AddRow();
             },
             children: [
-                BuildNavView(),
-                ContentControlX(
-                    configure: x => {
-                        Grid.SetRow(x, 1);
-                        _viewHost = x;
-                    }
-                )
+                BuildNav(row: 0),
+                BuildContent(row: 1),
             ]
         );
     }
 
-    private UIElement BuildNavView()
+    private UIElement BuildNav(int row)
     {
         var view = _serviceProvider.GetRequiredService<NavView>();
 
-        Grid.SetRow(view, 0);
+        Grid.SetRow(view, row);
 
         return view;
+    }
+
+    private UIElement BuildContent(int row)
+    {
+        return ContentControlX(
+            configure: x => {
+                Grid.SetRow(x, row);
+                _viewHost = x;
+            }
+        );
     }
 }

@@ -10,26 +10,27 @@ namespace Demo_16_DynamicContent;
 
 public class MainWindow : Window
 {
-    private MainViewModel vm;
+    private MainViewModel _vm;
     private ContentControl? _slot;
     private UIElement? _tcpLayout;
     private UIElement? _udpLayout;
     private UIElement? _serialLayout;
     private UIElement? _bluetoothLayout;
 
-    public MainWindow(MainViewModel mainViewModel)
+    public MainWindow(MainViewModel mv)
     {
-        vm = mainViewModel;
-        DataContext = vm;
+        _vm = mv;
+
+        DataContext = _vm;
         Title = "Demo 16 Dynamic Content";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = 800;
         Height = 500;
         Content = Build();
        
-        vm.PropertyChanged += ViewModel_PropertyChanged;
+        _vm.PropertyChanged += ViewModel_PropertyChanged;
 
-        vm.Protocol = ProtocolType.Tcp;
+        _vm.Protocol = ProtocolType.Tcp;
     }
 
     private UIElement Build()
@@ -63,7 +64,7 @@ public class MainWindow : Window
                                 x.Margin = ThicknessX(5);
                                 x.ItemsSource = Enum.GetValues<ProtocolType>();
                                 x.SetBinding(ComboBox.SelectedItemProperty, BindingX(b => {
-                                    b.Path = PropertyPathX(nameof(vm.Protocol));
+                                    b.Path = PropertyPathX(nameof(_vm.Protocol));
                                     b.Mode = BindingMode.TwoWay;
                                 }));
                             }
@@ -91,7 +92,7 @@ public class MainWindow : Window
                 BorderX(
                     configure: x => {
                         Grid.SetRow(x, 0);
-                        x.Background = BrushX(242, 242, 242);
+                        x.Background = SolidColorBrushX(242, 242, 242);
                     },
                     child: TextBlockX(
                         configure: x => {
@@ -105,7 +106,7 @@ public class MainWindow : Window
                 BorderX(
                     configure: x => {
                         Grid.SetRow(x, 1);
-                        x.Background = BrushX(222, 222, 222);
+                        x.Background = SolidColorBrushX(222, 222, 222);
                     },
                     child: StackPanelX(
                         configure: x => {
@@ -128,7 +129,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.TcpHost)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.TcpHost)));
                                 }
                             ),
                             LabelX(
@@ -145,7 +146,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.TcpPort)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.TcpPort)));
 
                                     x.PreviewTextInput += (s, e) => {
                                         e.Handled = e.Text.Any(c => c < '0' || c > '9');
@@ -221,7 +222,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.UdpHost)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.UdpHost)));
                                 }
                             ),
                             LabelX(
@@ -238,7 +239,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.UdpPort)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.UdpPort)));
 
                                     x.PreviewTextInput += (s, e) => {
                                         e.Handled = e.Text.Any(c => c < '0' || c > '9');
@@ -315,7 +316,7 @@ public class MainWindow : Window
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(vm.SerialPort));
+                                        b.Path = PropertyPathX(nameof(_vm.SerialPort));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
@@ -390,7 +391,7 @@ public class MainWindow : Window
                                     x.Width = 140;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.BleMAC)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.BleMAC)));
                                 }
                             ),
                             ButtonX(
@@ -418,8 +419,8 @@ public class MainWindow : Window
     {
         switch (e.PropertyName)
         {
-            case nameof(vm.Protocol):
-                ProtocolType protocol = vm.Protocol;
+            case nameof(_vm.Protocol):
+                ProtocolType protocol = _vm.Protocol;
                 Dispatcher.InvokeAsync(() => UpdateUI_ProtocolContent(protocol));
                 break;
         }

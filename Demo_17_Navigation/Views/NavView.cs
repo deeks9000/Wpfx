@@ -32,7 +32,7 @@ public class NavView : UserControl
                     configure: x => {
                         Grid.SetRow(x, 0);
                         Grid.SetColumn(x, 0);
-                        x.Background = BrushX(246,248,250);
+                        x.Background = SolidColorBrushX(246,248,250);
                         x.BorderBrush = Brushes.LightGray;
                         x.BorderThickness = ThicknessX(0,1,1,1);
                     },
@@ -42,7 +42,7 @@ public class NavView : UserControl
                     configure: x => {
                         Grid.SetRow(x, 0);
                         Grid.SetColumn(x, 1);
-                        x.Background = BrushX(246,248,250);
+                        x.Background = SolidColorBrushX(246,248,250);
                         x.BorderBrush = Brushes.LightGray;
                         x.BorderThickness = ThicknessX(0,1,0,1);
                     },

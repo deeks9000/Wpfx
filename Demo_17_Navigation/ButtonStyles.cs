@@ -34,14 +34,14 @@ public static class ButtonStyles
                     property: UIElement.IsMouseOverProperty,
                     value: true,
                     setters: [
-                        SetterX(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(20,96,96,96)), targetName: "PART_Border"),
+                        SetterX(Border.BackgroundProperty, SolidColorBrushX(20,96,96,96), targetName: "PART_Border"),
                     ]
                 ),
                 TriggerX(
                     property: Button.IsPressedProperty,
                     value: true,
                     setters: [
-                        SetterX(Border.BackgroundProperty,  new SolidColorBrush(Color.FromArgb(40,38,100,235)), targetName: "PART_Border"),
+                        SetterX(Border.BackgroundProperty, SolidColorBrushX(40,38,100,235), targetName: "PART_Border"),
                     ]
                 ),
                 TriggerX(

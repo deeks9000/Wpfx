@@ -51,8 +51,8 @@ public class NavigationService : INavigationService, INotifyPropertyChanged
 
         _viewHost.Content = view;
 
-        if (view is INavigableView navView)
-            await navView.OnNavigatedToAsync(parameter);
+        if (view is INavigableView navigableView)
+            await navigableView.OnNavigatedToAsync(parameter);
 
         OnPropertyChanged(nameof(CanGoBack));
     }

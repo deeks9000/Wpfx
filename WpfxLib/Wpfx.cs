@@ -212,15 +212,20 @@ public static class Wpfx
         return element;
     }
 
-    public static Brush BrushFromStringX(string str)
+    public static Brush StringBrushX(string str)
     {
         Color color = (Color)ColorConverter.ConvertFromString(str);
         return new SolidColorBrush(color);
     }
 
-    public static Brush BrushX(byte red, byte green, byte blue)
+    public static Brush SolidColorBrushX(byte red, byte green, byte blue)
     {
         return new SolidColorBrush(Color.FromRgb(red, green, blue));
+    }
+
+    public static Brush SolidColorBrushX(byte alpha, byte red, byte green, byte blue)
+    {
+        return new SolidColorBrush(Color.FromArgb(alpha, red, green, blue));
     }
 
     public static string PathStringX<T, TValue>(Expression<Func<T, TValue>> expr)
