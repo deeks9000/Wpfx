@@ -68,10 +68,9 @@ public class AccountView : UserControl, INavigableView
 
     public Task OnNavigatedToAsync(object? parameter)
     {
-        // (Optional) Handle the supplied parameter during direct navigation
-        string param = (parameter != null)
-            ? $"{parameter}"
-            : $"";
+        // (Optional) Handle the supplied parameter during direct navigation 
+        // Can be a simple string or a complex JSON payload
+        string navigationParameter = parameter?.ToString() ?? string.Empty;
 
         return Task.CompletedTask;
     }
