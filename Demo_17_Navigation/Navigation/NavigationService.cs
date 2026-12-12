@@ -73,15 +73,15 @@ public class NavigationService : INavigationService, INotifyPropertyChanged
         OnPropertyChanged(nameof(CanGoBack));
     }
 
-    private void OnPropertyChanged([CallerMemberName] string? name = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-    }
-
     public void ClearHistory()
     {
         _history.Clear();
 
         OnPropertyChanged(nameof(CanGoBack));
+    }
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }
