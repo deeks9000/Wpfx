@@ -65,7 +65,7 @@ public class MainWindow : Window
                 BorderX(
                     configure: x => {
                         Grid.SetRow(x, 2);
-                        x.Background = BrushX(64,64,255);
+                        x.Background = SolidColorBrushX(64,64,255);
                     }
                 )
             ]

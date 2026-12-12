@@ -8,12 +8,13 @@ namespace Demo_05_MVVM;
 
 public class MainWindow : Window
 {
-    private MainViewModel vm;
+    private MainViewModel _vm;
 
-    public MainWindow(MainViewModel mainViewModel)
+    public MainWindow(MainViewModel vm)
     {
-        vm = mainViewModel;
-        DataContext = vm;
+        _vm = vm;
+
+        DataContext = _vm;
         Title = "Demo 05 MVVM";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = 900;
@@ -45,7 +46,7 @@ public class MainWindow : Window
                             x.Padding = ThicknessX(10);
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
-                            x.SetBinding(Button.CommandProperty, BindingX(nameof(vm.UpdateCountCommand)));
+                            x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.UpdateCountCommand)));
                         }
                     )
                 ),
@@ -64,7 +65,7 @@ public class MainWindow : Window
                             x.Margin = ThicknessX(10);
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
-                            x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.Message)));
+                            x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.Message)));
                         }
                     )
                 ),
@@ -95,14 +96,14 @@ public class MainWindow : Window
                                     x.Width = 200;
  
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(vm.Text));
+                                        b.Path = PropertyPathX(nameof(_vm.Text));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
 
                                     x.InputBindings.Add(KeyBindingX(kb => {
                                         kb.Key = Key.Enter;
-                                        kb.Command = vm.AddTextCommand;
+                                        kb.Command = _vm.AddTextCommand;
                                     }));
                                 }
                             ),
@@ -133,9 +134,9 @@ public class MainWindow : Window
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
                             x.SetBinding(TextBox.TextProperty, MultiBindingX(mb => {
-                                mb.Bindings.Add(BindingX(nameof(vm.FirstName)));
-                                mb.Bindings.Add(BindingX(nameof(vm.MiddleName)));
-                                mb.Bindings.Add(BindingX(nameof(vm.LastName)));
+                                mb.Bindings.Add(BindingX(nameof(_vm.FirstName)));
+                                mb.Bindings.Add(BindingX(nameof(_vm.MiddleName)));
+                                mb.Bindings.Add(BindingX(nameof(_vm.LastName)));
                                 mb.StringFormat = "FIRST: {0}, MIDDLE: {1}, LAST: {2}";
                             }));
                         }

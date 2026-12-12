@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.0-alpha.15 — 2026-12-11
+
+### Highlights
+- Add `Demo_17_Navigation`, dependency-injected view navigation, back navigation, and navigation parameters
+- Improve and tidy the WPFX demo layouts
+
+### Features
+- WPFX: Refactor `SolidColorBrushX` and `StringBrushX` helpers
+
 ## 0.1.0-alpha.14 — 2026-10-07
 
 ### Highlights

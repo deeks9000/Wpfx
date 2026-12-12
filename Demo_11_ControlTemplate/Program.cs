@@ -48,7 +48,7 @@ public static class Program
                     property: UIElement.IsMouseOverProperty, 
                     value: true,
                     setters: [
-                        SetterX(Border.BackgroundProperty, BrushFromStringX("#66BBEE"), targetName: "PART_Border"),
+                        SetterX(Border.BackgroundProperty, StringBrushX("#66BBEE"), targetName: "PART_Border"),
                         SetterX(Control.ForegroundProperty, Brushes.Black, targetName: "PART_Presenter")
                     ]
                 ),

@@ -8,19 +8,19 @@ namespace Demo_06_TwoWayMVVM;
 
 public class MainWindow : Window
 {
-    private MainViewModel vm;
+    private MainViewModel _vm;
     private TextBox? _textBox1;
     private TextBox? _textBox2;
     private Brush? _backgroundBrush;
     private ColorAnimation? _upColorAnimation;
     private ColorAnimation? _downColorAnimation;
 
-    public MainWindow(MainViewModel mainViewModel)
+    public MainWindow(MainViewModel vm)
     {
+        _vm = vm;
         _backgroundBrush = new SolidColorBrush(Colors.White);
 
-        vm = mainViewModel;
-        DataContext = vm;
+        DataContext = _vm;
         Title = "Demo 06 TwoWay MVVM";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = 800;
@@ -83,7 +83,7 @@ public class MainWindow : Window
                                     x.VerticalAlignment = VerticalAlignment.Stretch;
                                     x.Margin = ThicknessX(0);
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(vm.Text));
+                                        b.Path = PropertyPathX(nameof(_vm.Text));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
@@ -110,7 +110,7 @@ public class MainWindow : Window
                                     x.FontSize = 28;
                                     x.HorizontalAlignment = HorizontalAlignment.Stretch;
                                     x.VerticalAlignment = VerticalAlignment.Stretch;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(vm.Text)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.Text)));
                                 }
                             )
                         ),
@@ -119,7 +119,7 @@ public class MainWindow : Window
                 BorderX(
                     configure: x => {
                         Grid.SetRow(x, 1);
-                        x.Background = BrushX(242,242,242);
+                        x.Background = SolidColorBrushX(242,242,242);
                         x.SnapsToDevicePixels = true;
                     },
                     child: StackPanelX(
@@ -134,7 +134,7 @@ public class MainWindow : Window
                                     x.Padding = ThicknessX(5);
                                     x.HorizontalAlignment = HorizontalAlignment.Left;
                                     x.VerticalAlignment = VerticalAlignment.Center;
-                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(vm.ClearTextCommand)));
+                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.ClearTextCommand)));
                                 }
                             ),
                             ButtonX(
@@ -144,7 +144,7 @@ public class MainWindow : Window
                                     x.Padding = ThicknessX(5);
                                     x.HorizontalAlignment = HorizontalAlignment.Left;
                                     x.VerticalAlignment = VerticalAlignment.Center;
-                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(vm.DefaultTextCommand)));
+                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.DefaultTextCommand)));
                                 }
                             )
                         ]
@@ -165,7 +165,7 @@ public class MainWindow : Window
                 x.VerticalAlignment = VerticalAlignment.Stretch;
                 x.ResizeBehavior = GridResizeBehavior.PreviousAndNext;
                 x.SnapsToDevicePixels = true;
-                               
+
                 x.MouseEnter += (s, e) =>
                 {
                     _backgroundBrush?.BeginAnimation(SolidColorBrush.ColorProperty, _upColorAnimation);
