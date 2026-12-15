@@ -38,13 +38,13 @@ public class ShellWindow : Window
                 x.AddRow();
             },
             children: [
-                BuildNav(row: 0),
-                BuildContent(row: 1),
+                BuildNavView(row: 0),
+                BuildContentControl(row: 1),
             ]
         );
     }
 
-    private UIElement BuildNav(int row)
+    private UIElement BuildNavView(int row)
     {
         var view = _serviceProvider.GetRequiredService<NavView>();
 
@@ -53,7 +53,7 @@ public class ShellWindow : Window
         return view;
     }
 
-    private UIElement BuildContent(int row)
+    private UIElement BuildContentControl(int row)
     {
         return ContentControlX(
             configure: x => {
