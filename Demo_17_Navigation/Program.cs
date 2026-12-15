@@ -36,8 +36,8 @@ public class Program
 
         app.Resources.MergedDictionaries.Add(ButtonStyles.Build());
 
-        var mainWindow = provider.GetRequiredService<ShellWindow>();
+        var win = provider.GetRequiredService<ShellWindow>();
 
-        app.Run(mainWindow);
+        app.Run(win);
     }
 }
