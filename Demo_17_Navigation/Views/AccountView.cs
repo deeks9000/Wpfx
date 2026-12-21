@@ -43,7 +43,7 @@ public class AccountView : UserControl, INavigableView
                         x.HorizontalAlignment = HorizontalAlignment.Center;
                         x.VerticalAlignment = VerticalAlignment.Center;
                         x.FontStyle = FontStyles.Italic;
-                        x.SetBinding(TextBlock.TextProperty, BindingX(nameof(_vm.Text)));
+                        x.SetBinding(TextBlock.TextProperty, BindingX(nameof(AccountViewModel.Text)));
                     }
                 ),
                 ButtonX(

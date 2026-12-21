@@ -77,6 +77,20 @@ public static class Wpfx
         return stackPanel;
     }
 
+    public static Canvas CanvasX(Action<Canvas>? configure = null, UIElement[]? children = null)
+    {
+        var canvas = new Canvas();
+
+        foreach (var child in children ?? Array.Empty<UIElement>())
+        {
+            canvas.Children.Add(child);
+        }
+
+        configure?.Invoke(canvas);
+
+        return canvas;
+    }
+
     public static Border BorderX(Action<Border>? configure = null, UIElement? child = null)
     {
         var border = new Border

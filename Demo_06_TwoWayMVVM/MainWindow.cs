@@ -31,15 +31,13 @@ public class MainWindow : Window
             _textBox1?.CaretIndex = _textBox1.Text.Length;
             _textBox1?.Focus();
 
-            _upColorAnimation = new ColorAnimation
-            {
+            _upColorAnimation = new ColorAnimation {
                 To = Colors.RoyalBlue,
-                BeginTime = TimeSpan.FromMilliseconds(300),
+                BeginTime = TimeSpan.FromMilliseconds(400),
                 Duration = TimeSpan.FromMilliseconds(100)
             };
 
-            _downColorAnimation = new ColorAnimation
-            {
+            _downColorAnimation = new ColorAnimation {
                 To = Colors.White,
                 Duration = TimeSpan.FromMilliseconds(100)
             };
@@ -83,7 +81,7 @@ public class MainWindow : Window
                                     x.VerticalAlignment = VerticalAlignment.Stretch;
                                     x.Margin = ThicknessX(0);
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(_vm.Text));
+                                        b.Path = PropertyPathX(nameof(MainViewModel.Text));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
@@ -110,7 +108,7 @@ public class MainWindow : Window
                                     x.FontSize = 28;
                                     x.HorizontalAlignment = HorizontalAlignment.Stretch;
                                     x.VerticalAlignment = VerticalAlignment.Stretch;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.Text)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.Text)));
                                 }
                             )
                         ),
@@ -134,7 +132,7 @@ public class MainWindow : Window
                                     x.Padding = ThicknessX(5);
                                     x.HorizontalAlignment = HorizontalAlignment.Left;
                                     x.VerticalAlignment = VerticalAlignment.Center;
-                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.ClearTextCommand)));
+                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(MainViewModel.ClearTextCommand)));
                                 }
                             ),
                             ButtonX(
@@ -144,7 +142,7 @@ public class MainWindow : Window
                                     x.Padding = ThicknessX(5);
                                     x.HorizontalAlignment = HorizontalAlignment.Left;
                                     x.VerticalAlignment = VerticalAlignment.Center;
-                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.DefaultTextCommand)));
+                                    x.SetBinding(Button.CommandProperty, BindingX(nameof(MainViewModel.DefaultTextCommand)));
                                 }
                             )
                         ]
@@ -166,13 +164,11 @@ public class MainWindow : Window
                 x.ResizeBehavior = GridResizeBehavior.PreviousAndNext;
                 x.SnapsToDevicePixels = true;
 
-                x.MouseEnter += (s, e) =>
-                {
+                x.MouseEnter += (s, e) => {
                     _backgroundBrush?.BeginAnimation(SolidColorBrush.ColorProperty, _upColorAnimation);
                 };
 
-                x.MouseLeave += (s, e) =>
-                {
+                x.MouseLeave += (s, e) => {
                     _backgroundBrush?.BeginAnimation(SolidColorBrush.ColorProperty, _downColorAnimation);
                 };
             }

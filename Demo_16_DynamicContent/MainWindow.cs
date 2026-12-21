@@ -64,7 +64,7 @@ public class MainWindow : Window
                                 x.Margin = ThicknessX(5);
                                 x.ItemsSource = Enum.GetValues<ProtocolType>();
                                 x.SetBinding(ComboBox.SelectedItemProperty, BindingX(b => {
-                                    b.Path = PropertyPathX(nameof(_vm.Protocol));
+                                    b.Path = PropertyPathX(nameof(MainViewModel.Protocol));
                                     b.Mode = BindingMode.TwoWay;
                                 }));
                             }
@@ -129,7 +129,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.TcpHost)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.TcpHost)));
                                 }
                             ),
                             LabelX(
@@ -146,7 +146,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.TcpPort)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.TcpPort)));
 
                                     x.PreviewTextInput += (s, e) => {
                                         e.Handled = e.Text.Any(c => c < '0' || c > '9');
@@ -222,7 +222,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.UdpHost)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.UdpHost)));
                                 }
                             ),
                             LabelX(
@@ -239,7 +239,7 @@ public class MainWindow : Window
                                     x.Width = 80;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.UdpPort)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.UdpPort)));
 
                                     x.PreviewTextInput += (s, e) => {
                                         e.Handled = e.Text.Any(c => c < '0' || c > '9');
@@ -316,7 +316,7 @@ public class MainWindow : Window
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(_vm.SerialPort));
+                                        b.Path = PropertyPathX(nameof(MainViewModel.SerialPort));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
@@ -391,7 +391,7 @@ public class MainWindow : Window
                                     x.Width = 140;
                                     x.Margin = ThicknessX(5, 5, 0, 5);
                                     x.CharacterCasing = CharacterCasing.Upper;
-                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.BleMAC)));
+                                    x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.BleMAC)));
                                 }
                             ),
                             ButtonX(
@@ -419,7 +419,7 @@ public class MainWindow : Window
     {
         switch (e.PropertyName)
         {
-            case nameof(_vm.Protocol):
+            case nameof(MainViewModel.Protocol):
                 ProtocolType protocol = _vm.Protocol;
                 Dispatcher.InvokeAsync(() => UpdateUI_ProtocolContent(protocol));
                 break;

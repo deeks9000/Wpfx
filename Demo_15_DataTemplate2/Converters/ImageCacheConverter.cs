@@ -11,8 +11,6 @@ public class ImageCacheConverter : IValueConverter
 
     private readonly Dictionary<string, BitmapImage> _cache = new();
 
-    public event EventHandler<string>? DownloadCompleted;
-
     private ImageCacheConverter() { }
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
