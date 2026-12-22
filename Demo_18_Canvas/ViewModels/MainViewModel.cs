@@ -18,16 +18,16 @@ public class MainViewModel : INotifyPropertyChanged
     public MainViewModel()
     {
         // LeftTop0 = (100, 100)
-        Left0 = 100 - ShapeConfig.RadialWidth;
-        Top0 = 100 - ShapeConfig.RadialHeight;
+        Left0 = 100 - ShapeRadius.Width;
+        Top0 = 100 - ShapeRadius.Height;
 
         // LeftTop1 = (300, 200)
-        Left1 = 300 - ShapeConfig.RadialWidth; 
-        Top1 = 200 - ShapeConfig.RadialHeight;
+        Left1 = 300 - ShapeRadius.Width; 
+        Top1 = 200 - ShapeRadius.Height;
 
         // LeftTop2 = (100, 300)
-        Left2 = 100 - ShapeConfig.RadialWidth;
-        Top2 = 300 - ShapeConfig.RadialHeight;
+        Left2 = 100 - ShapeRadius.Width;
+        Top2 = 300 - ShapeRadius.Height;
     }
 
     //---------------------------------------------
