@@ -17,15 +17,15 @@ public class MainViewModel : INotifyPropertyChanged
 
     public MainViewModel()
     {
-        // LeftTop0 = (100, 100)
+        // Shape0 centre point: (100, 100)
         Left0 = 100 - ShapeRadius.Width;
         Top0 = 100 - ShapeRadius.Height;
 
-        // LeftTop1 = (300, 200)
+        // Shape1 centre point: (300, 200)
         Left1 = 300 - ShapeRadius.Width; 
         Top1 = 200 - ShapeRadius.Height;
 
-        // LeftTop2 = (100, 300)
+        // Shape2 centre point: (100, 300)
         Left2 = 100 - ShapeRadius.Width;
         Top2 = 300 - ShapeRadius.Height;
     }
