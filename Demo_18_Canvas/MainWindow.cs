@@ -47,8 +47,8 @@ public class MainWindow : Window
         var x = new Ellipse();
         x.Fill = Brushes.Blue;
         x.Opacity = 0.5;
-        x.Width = 2 * ShapeConfig.RadialSizeX;
-        x.Height = 2 * ShapeConfig.RadialSizeY;
+        x.Width = 2 * ShapeConfig.RadialWidth;
+        x.Height = 2 * ShapeConfig.RadialHeight;
         x.SetBinding(Canvas.LeftProperty, BindingX(b => {
             b.Path = PropertyPathX(nameof(MainViewModel.Left0));
             b.Mode = BindingMode.TwoWay;
@@ -76,8 +76,8 @@ public class MainWindow : Window
         var x = new Rectangle();
         x.Fill = Brushes.Red;
         x.Opacity = 0.5;
-        x.Width = 2 * ShapeConfig.RadialSizeX;
-        x.Height = 2 * ShapeConfig.RadialSizeY;
+        x.Width = 2 * ShapeConfig.RadialWidth;
+        x.Height = 2 * ShapeConfig.RadialHeight;
         x.SetBinding(Canvas.LeftProperty, BindingX(b => {
             b.Path = PropertyPathX(nameof(MainViewModel.Left1));
             b.Mode = BindingMode.TwoWay;
@@ -105,8 +105,8 @@ public class MainWindow : Window
         var x = new Ellipse();
         x.Fill = Brushes.Blue;
         x.Opacity = 0.5;
-        x.Width = 2 * ShapeConfig.RadialSizeX;
-        x.Height = 2 * ShapeConfig.RadialSizeY;
+        x.Width = 2 * ShapeConfig.RadialWidth;
+        x.Height = 2 * ShapeConfig.RadialHeight;
         x.SetBinding(Canvas.LeftProperty, BindingX(b => {
             b.Path = PropertyPathX(nameof(MainViewModel.Left2));
             b.Mode = BindingMode.TwoWay;
@@ -135,9 +135,9 @@ public class MainWindow : Window
         x.Stroke = Brushes.LightGray;
         x.StrokeDashArray = new DoubleCollection([2, 2]);
         x.Points = new PointCollection([
-            new Point(_vm.Left0 + ShapeConfig.RadialSizeX, _vm.Top0 + ShapeConfig.RadialSizeY),
-            new Point(_vm.Left1 + ShapeConfig.RadialSizeX, _vm.Top1 + ShapeConfig.RadialSizeY),
-            new Point(_vm.Left2 + ShapeConfig.RadialSizeX, _vm.Top2 + ShapeConfig.RadialSizeY)
+            new Point(_vm.Left0 + ShapeConfig.RadialWidth, _vm.Top0 + ShapeConfig.RadialHeight),
+            new Point(_vm.Left1 + ShapeConfig.RadialWidth, _vm.Top1 + ShapeConfig.RadialHeight),
+            new Point(_vm.Left2 + ShapeConfig.RadialWidth, _vm.Top2 + ShapeConfig.RadialHeight)
         ]);
 
         _polyline = x;
@@ -148,11 +148,11 @@ public class MainWindow : Window
     private UIElement BuildPath()
     {
         var figure = new PathFigure();
-        figure.StartPoint = new Point(_vm.Left0 + ShapeConfig.RadialSizeX, _vm.Top0 + ShapeConfig.RadialSizeY);
+        figure.StartPoint = new Point(_vm.Left0 + ShapeConfig.RadialWidth, _vm.Top0 + ShapeConfig.RadialHeight);
         figure.Segments = new PathSegmentCollection([
             new QuadraticBezierSegment(
-                new Point(_vm.Left1 + ShapeConfig.RadialSizeX, _vm.Top1 + ShapeConfig.RadialSizeY),
-                new Point(_vm.Left2 + ShapeConfig.RadialSizeX, _vm.Top2 + ShapeConfig.RadialSizeY),
+                new Point(_vm.Left1 + ShapeConfig.RadialWidth, _vm.Top1 + ShapeConfig.RadialHeight),
+                new Point(_vm.Left2 + ShapeConfig.RadialWidth, _vm.Top2 + ShapeConfig.RadialHeight),
                 true
             )
         ]);
@@ -189,24 +189,24 @@ public class MainWindow : Window
 
     private void UpdateUI_LeftTop0(Coordinate coord)
     {
-        _polyline?.Points[0] = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        _polyline?.Points[0] = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
 
-        _figure?.StartPoint = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        _figure?.StartPoint = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
     }
 
     private void UpdateUI_LeftTop1(Coordinate coord)
     {
-        _polyline?.Points[1] = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        _polyline?.Points[1] = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
 
         var bezierSegment = _figure?.Segments[0] as QuadraticBezierSegment;
-        bezierSegment?.Point1 = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        bezierSegment?.Point1 = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
     }
 
     private void UpdateUI_LeftTop2(Coordinate coord)
     {
-        _polyline?.Points[2] = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        _polyline?.Points[2] = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
 
         var bezierSegment = _figure?.Segments[0] as QuadraticBezierSegment;
-        bezierSegment?.Point2 = new Point(coord.X + ShapeConfig.RadialSizeX, coord.Y + ShapeConfig.RadialSizeY);
+        bezierSegment?.Point2 = new Point(coord.X + ShapeConfig.RadialWidth, coord.Y + ShapeConfig.RadialHeight);
     }
 }

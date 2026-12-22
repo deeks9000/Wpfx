@@ -17,14 +17,17 @@ public class MainViewModel : INotifyPropertyChanged
 
     public MainViewModel()
     {
-        Left0 = 100 - ShapeConfig.RadialSizeX;
-        Top0 = 100 - ShapeConfig.RadialSizeY;
+        // LeftTop0 = (100, 100)
+        Left0 = 100 - ShapeConfig.RadialWidth;
+        Top0 = 100 - ShapeConfig.RadialHeight;
 
-        Left1 = 300 - ShapeConfig.RadialSizeX; 
-        Top1 = 200 - ShapeConfig.RadialSizeY;
+        // LeftTop1 = (300, 200)
+        Left1 = 300 - ShapeConfig.RadialWidth; 
+        Top1 = 200 - ShapeConfig.RadialHeight;
 
-        Left2 = 100 - ShapeConfig.RadialSizeX;
-        Top2 = 300 - ShapeConfig.RadialSizeY;
+        // LeftTop2 = (100, 300)
+        Left2 = 100 - ShapeConfig.RadialWidth;
+        Top2 = 300 - ShapeConfig.RadialHeight;
     }
 
     //---------------------------------------------
@@ -130,10 +133,6 @@ public class MainViewModel : INotifyPropertyChanged
 
     public Coordinate LeftTop2 => new(Left2, Top2);
         
-
-    //---------------------------------------------
-    // COMMANDS
-
 
     //---------------------------------------------
     // Events
