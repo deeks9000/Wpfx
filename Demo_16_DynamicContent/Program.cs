@@ -13,11 +13,11 @@ public class Program
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();
 
-        var sp = services.BuildServiceProvider();
+        var provider = services.BuildServiceProvider();
 
         var app = new Application();
 
-        var win = sp.GetRequiredService<MainWindow>();
+        var win = provider.GetRequiredService<MainWindow>();
 
         app.Run(win);
     }
