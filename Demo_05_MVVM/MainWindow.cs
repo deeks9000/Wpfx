@@ -46,7 +46,7 @@ public class MainWindow : Window
                             x.Padding = ThicknessX(10);
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
-                            x.SetBinding(Button.CommandProperty, BindingX(nameof(_vm.UpdateCountCommand)));
+                            x.SetBinding(Button.CommandProperty, BindingX(nameof(MainViewModel.UpdateCountCommand)));
                         }
                     )
                 ),
@@ -65,7 +65,7 @@ public class MainWindow : Window
                             x.Margin = ThicknessX(10);
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
-                            x.SetBinding(TextBox.TextProperty, BindingX(nameof(_vm.Message)));
+                            x.SetBinding(TextBox.TextProperty, BindingX(nameof(MainViewModel.Message)));
                         }
                     )
                 ),
@@ -96,7 +96,7 @@ public class MainWindow : Window
                                     x.Width = 200;
  
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
-                                        b.Path = PropertyPathX(nameof(_vm.Text));
+                                        b.Path = PropertyPathX(nameof(MainViewModel.Text));
                                         b.Mode = BindingMode.TwoWay;
                                         b.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                                     }));
@@ -134,9 +134,9 @@ public class MainWindow : Window
                             x.HorizontalAlignment = HorizontalAlignment.Left;
                             x.VerticalAlignment = VerticalAlignment.Center;
                             x.SetBinding(TextBox.TextProperty, MultiBindingX(mb => {
-                                mb.Bindings.Add(BindingX(nameof(_vm.FirstName)));
-                                mb.Bindings.Add(BindingX(nameof(_vm.MiddleName)));
-                                mb.Bindings.Add(BindingX(nameof(_vm.LastName)));
+                                mb.Bindings.Add(BindingX(nameof(MainViewModel.FirstName)));
+                                mb.Bindings.Add(BindingX(nameof(MainViewModel.MiddleName)));
+                                mb.Bindings.Add(BindingX(nameof(MainViewModel.LastName)));
                                 mb.StringFormat = "FIRST: {0}, MIDDLE: {1}, LAST: {2}";
                             }));
                         }

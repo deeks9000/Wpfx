@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.0-alpha.16 — 2026-12-23
+
+### Highlights
+- Add `Demo_18_Canvas`, demonstrating Canvas drag behaviors, MVVM bindings and position updates, polylines, and Bezier paths
+
+### Features
+- WPFX: Add `CanvasX` helper
+
 ## 0.1.0-alpha.15 — 2026-12-11
 
 ### Highlights
