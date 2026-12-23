@@ -15,7 +15,7 @@ public class CanvasDragBehavior : Behavior<UIElement>
     protected override void OnAttached()
     {
         base.OnAttached();
-              
+
         AssociatedObject.MouseLeftButtonDown += AssociatedObject_MouseLeftButtonDown;
         AssociatedObject.MouseMove += AssociatedObject_MouseMove;
         AssociatedObject.MouseLeftButtonUp += AssociatedObject_MouseLeftButtonUp;

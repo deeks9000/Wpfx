@@ -132,7 +132,7 @@ public class MainViewModel : INotifyPropertyChanged
     }
 
     public Coordinate LeftTop2 => new(Left2, Top2);
-        
+
 
     //---------------------------------------------
     // Events
