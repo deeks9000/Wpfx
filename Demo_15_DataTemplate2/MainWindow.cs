@@ -10,12 +10,13 @@ namespace Demo_15_DataTemplate2;
 
 public class MainWindow : Window
 {
-    private CatViewModel vm;
+    private CatViewModel _vm;
 
-    public MainWindow(CatViewModel catViewModel)
+    public MainWindow(CatViewModel vm)
     {
-        vm = catViewModel;
-        DataContext = vm;
+        _vm = vm;
+
+        DataContext = _vm;
         Title = "Demo 15 DataTemplate2";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = 800;
@@ -48,13 +49,13 @@ public class MainWindow : Window
             children: [
                 ListBoxX(
                     configure: x => {
-                        x.ItemsSource = vm.Cats;
+                        x.ItemsSource = _vm.Cats;
                         x.ItemTemplate = BuildCatDataTemplate();
                         x.Margin = ThicknessX(0);
                         x.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                         x.HorizontalAlignment = HorizontalAlignment.Stretch;
                         x.BorderThickness = ThicknessX(0);
-                        x.SetBinding(ListBox.SelectedItemProperty, BindingX(nameof(vm.SelectedCat)));
+                        x.SetBinding(ListBox.SelectedItemProperty, BindingX(nameof(CatViewModel.SelectedCat)));
                     }
                 )
             ]

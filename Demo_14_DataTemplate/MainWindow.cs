@@ -10,12 +10,13 @@ namespace Demo_14_DataTemplate;
 
 public class MainWindow : Window
 {
-    private PersonViewModel vm;
+    private PersonViewModel _vm;
 
-    public MainWindow(PersonViewModel personViewModel)
+    public MainWindow(PersonViewModel vm)
     {
-        vm = personViewModel;
-        DataContext = vm;
+        _vm = vm;
+
+        DataContext = _vm;
         Title = "Demo 14 DataTemplate";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Width = 800;
@@ -48,13 +49,13 @@ public class MainWindow : Window
             children: [
                 ListBoxX(
                     configure: x => {
-                        x.ItemsSource = vm.Persons;
+                        x.ItemsSource = _vm.Persons;
                         x.ItemTemplate = BuildPersonDataTemplate();
                         x.Margin = ThicknessX(0);
                         x.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                         x.HorizontalAlignment = HorizontalAlignment.Stretch;
                         x.BorderThickness = ThicknessX(0);
-                        x.SetBinding(ListBox.SelectedItemProperty, BindingX(nameof(vm.SelectedPerson)));
+                        x.SetBinding(ListBox.SelectedItemProperty, BindingX(nameof(PersonViewModel.SelectedPerson)));
                     }
                 )
             ]

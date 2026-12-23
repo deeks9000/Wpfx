@@ -14,7 +14,7 @@ public class MainWindow : Window
 
     public MainWindow()
     {
-        InitializeEventTriggerAnimations();
+        InitializeAnimations();
 
         Title = "Demo 12 Triggers";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -23,7 +23,7 @@ public class MainWindow : Window
         Content = Build();
     }
 
-    private void InitializeEventTriggerAnimations()
+    private void InitializeAnimations()
     {
         NameScope.SetNameScope(this, new NameScope());
         RegisterName("AnimatedBrush", animatedBrush);

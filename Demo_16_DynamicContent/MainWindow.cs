@@ -17,9 +17,9 @@ public class MainWindow : Window
     private UIElement? _serialLayout;
     private UIElement? _bluetoothLayout;
 
-    public MainWindow(MainViewModel mv)
+    public MainWindow(MainViewModel vm)
     {
-        _vm = mv;
+        _vm = vm;
 
         DataContext = _vm;
         Title = "Demo 16 Dynamic Content";

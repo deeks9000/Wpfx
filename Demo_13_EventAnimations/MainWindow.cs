@@ -17,7 +17,7 @@ public class MainWindow : Window
 
     public MainWindow()
     {
-        InitializeEventAnimations();
+        InitializeAnimations();
 
         Title = "Demo 13 EventAnimations";
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -26,7 +26,7 @@ public class MainWindow : Window
         Content = Build();
     }
 
-    private void InitializeEventAnimations()
+    private void InitializeAnimations()
     {
         _textBrush = new SolidColorBrush(Colors.Black);
 
