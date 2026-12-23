@@ -147,8 +147,31 @@ public class MainWindow : Window
 
     private UIElement BuildPath()
     {
+        var x = new Path();
+        x.Stroke = Brushes.Green;
+        x.StrokeThickness = 2;
+        x.Data = BuildPathGeometry();
+
+        return x;
+    }
+
+    private PathGeometry BuildPathGeometry()
+    {
+        var geometry = new PathGeometry();
+
+        geometry.Figures = new PathFigureCollection([
+            BuildPathFigure()
+        ]);
+
+        return geometry;
+    }
+
+    private PathFigure BuildPathFigure()
+    {
         var figure = new PathFigure();
+
         figure.StartPoint = new Point(_vm.Left0 + ShapeRadius.Width, _vm.Top0 + ShapeRadius.Height);
+
         figure.Segments = new PathSegmentCollection([
             new QuadraticBezierSegment(
                 new Point(_vm.Left1 + ShapeRadius.Width, _vm.Top1 + ShapeRadius.Height),
@@ -159,14 +182,7 @@ public class MainWindow : Window
 
         _figure = figure;
 
-        var x = new Path();
-        x.Stroke = Brushes.Green;
-        x.StrokeThickness = 2;
-        x.Data = new PathGeometry([
-            figure
-        ]);
-
-        return x;
+        return figure;
     }
 
     private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
