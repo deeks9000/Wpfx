@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 ## Maintenance — 2026-12-26
 
 ### Highlights
-- Refactor/simplify demo project names to the form: `Dnn_ProjectName`
+- Refactor/simplify the demo project names using the format: `Dnn_ProjectName`
 
 ### Tidy-up actions
 The old name style demo project folders can be safely removed using either of the following methods:
@@ -15,7 +15,7 @@ The old name style demo project folders can be safely removed using either of th
 Manually locate and delete the obsolete demo folders using Windows File Explorer.
 
 
-#### Option 2 – `Git clean`
+#### Option 2 – `git clean`
 
 Open a terminal at the repository root.
 
