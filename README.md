@@ -116,7 +116,7 @@ This makes the `X` helper methods available directly throughout your project, wi
 ```csharp
 using System.Windows;
 
-namespace Demo_01_Simple;
+namespace D01_Simple;
 
 public static class Program
 {
@@ -138,7 +138,7 @@ public static class Program
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Demo_01_Simple;
+namespace D01_Simple;
 
 public class MainWindow : Window
 {

@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented here.
 
+## Maintenance — 2026-12-26
+
+### Highlights
+- Refactor/simplify the demo project names using the format: `Dnn_ProjectName`
+
+### Tidy-up actions
+The old name style demo project folders can be safely removed using either of the following methods:
+
+#### Option 1 – Windows File Explorer
+
+Manually locate and delete the obsolete demo folders using Windows File Explorer.
+
+
+#### Option 2 – `git clean`
+
+Open a terminal at the repository root.
+
+To preview what will be deleted before actually removing anything:
+```
+git clean -ndx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox Demo_05_MVVM Demo_06_TwoWayMVVM Demo_07_Style Demo_08_FluentTheme Demo_09_SkiaChart Demo_10_SkiaAnimation Demo_11_ControlTemplate Demo_12_Triggers Demo_13_EventAnimations Demo_14_DataTemplate Demo_15_DataTemplate2 Demo_16_DynamicContent Demo_17_Navigation Demo_18_Canvas
+```
+
+To delete the obsolete demo folders:
+```
+git clean -fdx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox Demo_05_MVVM Demo_06_TwoWayMVVM Demo_07_Style Demo_08_FluentTheme Demo_09_SkiaChart Demo_10_SkiaAnimation Demo_11_ControlTemplate Demo_12_Triggers Demo_13_EventAnimations Demo_14_DataTemplate Demo_15_DataTemplate2 Demo_16_DynamicContent Demo_17_Navigation Demo_18_Canvas
+```
+
+
 ## 0.1.0-alpha.16 — 2026-12-23
 
 ### Highlights
