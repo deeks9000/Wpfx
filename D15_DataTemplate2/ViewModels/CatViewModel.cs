@@ -75,7 +75,7 @@ public class CatViewModel : INotifyPropertyChanged
             Type = "Burmese",
             Name = "Geisha",
             ImageUrl = "https://raw.githubusercontent.com/deeks9000/app-assets/main/cats/burmese.jpg"
-        });        
+        });
 
         catList.Add(new Cat
         {
@@ -104,7 +104,7 @@ public class CatViewModel : INotifyPropertyChanged
             Name = "Socks",
             ImageUrl = "https://raw.githubusercontent.com/deeks9000/app-assets/main/cats/domestic_shorthair.jpg"
         });
-          
+
         Cats = new ObservableCollection<Cat>(catList);
     }
 

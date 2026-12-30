@@ -88,13 +88,13 @@ public static class ButtonStyles
         contentPresenter.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
         contentPresenter.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
         contentPresenter.SetValue(ContentPresenter.MarginProperty, new TemplateBindingExtension(Control.PaddingProperty));
-        
+
         visualTree.AppendChild(contentPresenter);
 
 
         // ---- ControlTemplate ----
         var template = new ControlTemplate(typeof(Button));
-         
+
         // Trigger: IsMouseOver
         var mouseOverTrigger = new Trigger
         {

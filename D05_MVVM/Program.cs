@@ -7,7 +7,7 @@ public static class Program
 {
     [STAThread]
     public static void Main()
-    { 
+    {
         var services = new ServiceCollection();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();

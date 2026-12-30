@@ -11,8 +11,6 @@ public class ShellWindow : Window
     private readonly IServiceProvider _serviceProvider;
     private readonly INavigationService _navigationService;
 
-    private ContentControl? _viewHost;
-
     public ShellWindow(IServiceProvider serviceProvider, INavigationService navigationService)
     {
         _serviceProvider = serviceProvider;
@@ -23,11 +21,6 @@ public class ShellWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Title = "Demo 17 Navigation";
         Content = Build();
-
-        Loaded += async (s,e) => {
-            _navigationService.SetHost(_viewHost!);
-            await _navigationService.NavigateToAsync(typeof(HomeView));
-        };
     }
 
     private UIElement Build()
@@ -58,7 +51,11 @@ public class ShellWindow : Window
         return ContentControlX(
             configure: x => {
                 Grid.SetRow(x, row);
-                _viewHost = x;
+
+                x.Loaded += async (s, e) => {
+                    _navigationService.SetHost(x);
+                    await _navigationService.NavigateToAsync(typeof(HomeView));
+                };
             }
         );
     }

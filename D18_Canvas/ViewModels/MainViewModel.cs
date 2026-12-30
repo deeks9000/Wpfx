@@ -22,7 +22,7 @@ public class MainViewModel : INotifyPropertyChanged
         Top0 = 100 - ShapeRadius.Height;
 
         // Shape1 centre point: (300, 200)
-        Left1 = 300 - ShapeRadius.Width; 
+        Left1 = 300 - ShapeRadius.Width;
         Top1 = 200 - ShapeRadius.Height;
 
         // Shape2 centre point: (100, 300)
@@ -140,5 +140,5 @@ public class MainViewModel : INotifyPropertyChanged
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }    
+    }
 }

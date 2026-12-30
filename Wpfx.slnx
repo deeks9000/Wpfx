@@ -17,5 +17,7 @@
   <Project Path="D16_DynamicContent/D16_DynamicContent.csproj" />
   <Project Path="D17_Navigation/D17_Navigation.csproj" />
   <Project Path="D18_Canvas/D18_Canvas.csproj" />
+  <Project Path="D19_HotReload/D19_HotReload.csproj" />
+  <Project Path="D20_HotReload2/D20_HotReload2.csproj" />
   <Project Path="WpfxLib/WpfxLib.csproj" />
 </Solution>

@@ -79,7 +79,7 @@ git clean -fdx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox
 ### Highlights
 - `DataTemplate` demo apps: `Demo_14_DataTemplate` & `Demo_15_DataTemplate2`
 - Better organised and easier to read fragments of UI sections with their own `BuildXyz()` function, called from within the main UI tree
-- Simplify the Triggers / EventAnimations demo apps 
+- Simplify the Triggers / EventAnimations demo apps
 - Improve local window resources with strong type returning functions rather than use a local `ResourceDictionary`
 
 ### Features
@@ -101,7 +101,7 @@ git clean -fdx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox
 - Add project: `Demo_12_Triggers`
 
 ### Features
-- WPFX: Add `StyleX` triggers, `EventTriggerX`, `BeginStoryboardX`, `BeginAnimationX` etc 
+- WPFX: Add `StyleX` triggers, `EventTriggerX`, `BeginStoryboardX`, `BeginAnimationX` etc
 
 
 ## 0.1.0-alpha.8 — 2026-08-06

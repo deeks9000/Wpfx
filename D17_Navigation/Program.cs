@@ -25,7 +25,7 @@ public class Program
         services.AddTransient<CardView>();
         services.AddTransient<DocumentView>();
 
-        services.AddSingleton<AccountViewModel>(); 
+        services.AddSingleton<AccountViewModel>();
         services.AddSingleton<BasicViewModel>();
         services.AddSingleton<CardViewModel>();
         services.AddSingleton<DocumentViewModel>();

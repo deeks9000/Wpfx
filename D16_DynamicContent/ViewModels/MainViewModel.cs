@@ -8,7 +8,7 @@ public class MainViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private ProtocolType _protocol = ProtocolType.Serial;
+    private ProtocolType _protocol = ProtocolType.Tcp;
 
     private string _tcpHost = "127.0.0.1";
     private string _tcpPort = "5000";
@@ -26,12 +26,12 @@ public class MainViewModel : INotifyPropertyChanged
 
     public MainViewModel()
     {
-       
+
     }
-       
+
     //------------------------------------------------------------------------------------------------------------
     // Properties
-    
+
     public ProtocolType Protocol
     {
         get => _protocol;
@@ -64,7 +64,7 @@ public class MainViewModel : INotifyPropertyChanged
         {
             if (_tcpPort == value) return;
             _tcpPort = value;
-            OnPropertyChanged();            
+            OnPropertyChanged();
         }
     }
 
@@ -119,7 +119,7 @@ public class MainViewModel : INotifyPropertyChanged
     public bool IsConnected
     {
         get => _isConnected;
-        
+
         private set
         {
             if (_isConnected == value) return;
@@ -127,7 +127,7 @@ public class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged();
         }
     }
-                      
+
     public string Message
     {
         get => _message;
@@ -139,14 +139,6 @@ public class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged();
         }
     }
-
-    //---------------------------------------------
-    // COMMANDS
-
-   
-    //---------------------------------------------
-    // COMMAND METHODS
-      
 
     //------------------------------------------------------------------------------------------------------------
     // Events

@@ -94,7 +94,7 @@ public class MainWindow : Window
                                     x.FontSize = 18;
                                     x.Margin = ThicknessX(10,10,0,10);
                                     x.Width = 200;
- 
+
                                     x.SetBinding(TextBox.TextProperty, BindingX(b => {
                                         b.Path = PropertyPathX(nameof(MainViewModel.Text));
                                         b.Mode = BindingMode.TwoWay;

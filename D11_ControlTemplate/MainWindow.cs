@@ -43,9 +43,9 @@ public class MainWindow : Window
                     }
                 ),
                 TextBlockX(
-                    configure: x => { 
-                        _txtInfo = x; 
-                        x.Text = "Count: 0"; 
+                    configure: x => {
+                        _txtInfo = x;
+                        x.Text = "Count: 0";
                         x.Margin = ThicknessX(10);
                     }
                 ),
@@ -70,7 +70,7 @@ public class MainWindow : Window
                 ),
             ]
         );
-    }        
+    }
 
     private ControlTemplate BuildButtonTemplate()
     {
