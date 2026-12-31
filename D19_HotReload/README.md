@@ -68,20 +68,23 @@ While the app is running under the debugger, the option **Apply on file save** c
    - Choose the highlighted left/right split layout, then place the app on the left and Visual Studio on the right.
 3. In Visual Studio's **Output** pane (at bottom-left), select **Hot Reload** in the **Show output from** list.
 
-The app starts on the `MainWindow`. The following screenshots show the Windows 11 left/right Snap Layout menu and the app snapped beside Visual Studio:
+The app starts on the `MainWindow`. The following screenshot shows the Windows 11 left/right Snap Layout menu:
 
 ![D19 app window with the highlighted left/right Snap Layout menu open and Visual Studio visible](Images/img2.1.png)
 
-4. In `MainWindow.cs`, find `Build()` and change the background assigned to `x.Background`. The initial version uses the light green brush:
+The app window snapped beside the Visual Studio window:
+
+![The running app with a light green background](Images/img2.2.png)
+
+4. In `MainWindow.cs`, within the `Build()` method, find the root `StackPanel` configure section.
 
 ```csharp
 x.Background = Brushes.LightGreen;
 //x.Background = BuildRadialGradientBrush();
 //x.Background = BuildLinearGradientBrush();
 ```
-The app starts with a light green background:
 
-![The running app with a light green background](Images/img2.2.png)
+Initially, the background brush is set to `Brushes.LightGreen`.
 
 5. Try an alternative background brush by commenting out the `Brushes.LightGreen` assignment and uncommenting `BuildRadialGradientBrush()`.
     - Save the file using either the **Save** icon or **Ctrl+S**. If **Apply on file save** is enabled, Hot Reload applies the edit automatically.

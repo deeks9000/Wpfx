@@ -114,8 +114,7 @@ public class NavView : UserControl
                         x.Style = TryFindResource("GhostButton") as Style;
 
                         x.Click += async (s,e) => {
-                            Guid id = Guid.NewGuid();
-                            await _navigationService.NavigateToAsync(typeof(CharlieView), id);
+                            await _navigationService.NavigateToAsync(typeof(CharlieView));
                         };
                     }
                 ),
@@ -128,8 +127,7 @@ public class NavView : UserControl
                         x.Style = TryFindResource("GhostButton") as Style;
 
                         x.Click += async (s,e) => {
-                            string code = "4-8-15-16-23-42";
-                            await _navigationService.NavigateToAsync(typeof(DeltaView), code);
+                            await _navigationService.NavigateToAsync(typeof(DeltaView));
                         };
                     }
                 ),
