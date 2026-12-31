@@ -40,7 +40,7 @@ public class AsyncCommand : ICommand
             _isExecuting = false;
             RaiseCanExecuteChanged();
         }
-    }    
+    }
 
     public void RaiseCanExecuteChanged() =>  CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }

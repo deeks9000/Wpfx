@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.0-alpha.17 — 2026-12-31
+
+### Highlights
+- Add `D19_HotReload`, a single-window demo showing the `AddHotReload(this, Build)` opt-in and rebuilding window content after Visual Studio applies edits
+- Add `D20_HotReload2`, a multi-view `ShellWindow` demo showing Hot Reload updates to the shell layout and individual views
+- Documentation for Hot Reload: setup with Visual Studio 2026, debugging options, walkthrough and screenshots
+
+### Features
+- WPFX: Add Hot Reload functionality and an assembly-level `MetadataUpdateHandler` attribute
+
 ## Maintenance — 2026-12-26
 
 ### Highlights
@@ -79,7 +89,7 @@ git clean -fdx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox
 ### Highlights
 - `DataTemplate` demo apps: `Demo_14_DataTemplate` & `Demo_15_DataTemplate2`
 - Better organised and easier to read fragments of UI sections with their own `BuildXyz()` function, called from within the main UI tree
-- Simplify the Triggers / EventAnimations demo apps 
+- Simplify the Triggers / EventAnimations demo apps
 - Improve local window resources with strong type returning functions rather than use a local `ResourceDictionary`
 
 ### Features
@@ -101,7 +111,7 @@ git clean -fdx Demo_01_Simple Demo_02_Grid Demo_03_GridSplitter Demo_04_ComboBox
 - Add project: `Demo_12_Triggers`
 
 ### Features
-- WPFX: Add `StyleX` triggers, `EventTriggerX`, `BeginStoryboardX`, `BeginAnimationX` etc 
+- WPFX: Add `StyleX` triggers, `EventTriggerX`, `BeginStoryboardX`, `BeginAnimationX` etc
 
 
 ## 0.1.0-alpha.8 — 2026-08-06

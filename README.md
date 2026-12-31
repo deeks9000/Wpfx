@@ -165,7 +165,7 @@ public class MainWindow : Window
                         x.Padding = ThicknessX(10);
                         x.HorizontalAlignment = HorizontalAlignment.Left;
                         x.VerticalAlignment = VerticalAlignment.Top;
-                        
+
                         x.Click += (s, e) => {
                             _count++;
                             _txtInfo?.Text = $"Count: {_count}";

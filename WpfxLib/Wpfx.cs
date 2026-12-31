@@ -1,4 +1,7 @@
-﻿using System.Linq.Expressions;
+﻿using System.Collections.Concurrent;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Reflection.Metadata;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -7,6 +10,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
+
+[assembly: MetadataUpdateHandler(typeof(UserExtensions.Wpfx))]
 
 namespace UserExtensions;
 
@@ -185,25 +191,19 @@ public static class Wpfx
     public static InkCanvas InkCanvasX(Action<InkCanvas>? configure = null) => FrameworkElementX(configure);
 
     public static MediaElement MediaElementX(Action<MediaElement>? configure = null) => FrameworkElementX(configure);
-           
+
     public static GridSplitter GridSplitterX(Action<GridSplitter>? configure = null) => FrameworkElementX(configure);
 
     public static ContentControl ContentControlX(Action<ContentControl>? configure = null) => FrameworkElementX(configure);
-    
+
     public static CornerRadius CornerRadiusX(double uniformRadius) => new CornerRadius(uniformRadius);
 
-    public static CornerRadius CornerRadiusX(double topLeft, double topRight, double bottomRight, double bottomLeft)
-    {
-        return new CornerRadius(topLeft, topRight, bottomRight, bottomLeft);
-    }
-
+    public static CornerRadius CornerRadiusX(double topLeft, double topRight, double bottomRight, double bottomLeft) => new CornerRadius(topLeft, topRight, bottomRight, bottomLeft);
+    
     public static Thickness ThicknessX(double length) => new Thickness(length);
 
-    public static Thickness ThicknessX(double left, double top, double right, double bottom)
-    {
-        return new Thickness(left, top, right, bottom);
-    }
-
+    public static Thickness ThicknessX(double left, double top, double right, double bottom) => new Thickness(left, top, right, bottom);
+    
     public static Point PointX(double x, double y) => new Point(x, y);
 
     public static ScaleTransform ScaleTransformX(double scaleX, double scaleY) => new ScaleTransform(scaleX, scaleY);
@@ -220,11 +220,7 @@ public static class Wpfx
 
     public static TransformGroup TransformGroupX() => new TransformGroup();
 
-    public static FontFamily FontFamilyX(string familyName)
-    {
-        var element = new FontFamily(familyName);
-        return element;
-    }
+    public static FontFamily FontFamilyX(string familyName) => new FontFamily(familyName);
 
     public static Brush StringBrushX(string str)
     {
@@ -232,15 +228,9 @@ public static class Wpfx
         return new SolidColorBrush(color);
     }
 
-    public static Brush SolidColorBrushX(byte red, byte green, byte blue)
-    {
-        return new SolidColorBrush(Color.FromRgb(red, green, blue));
-    }
+    public static Brush SolidColorBrushX(byte red, byte green, byte blue) => new SolidColorBrush(Color.FromRgb(red, green, blue));
 
-    public static Brush SolidColorBrushX(byte alpha, byte red, byte green, byte blue)
-    {
-        return new SolidColorBrush(Color.FromArgb(alpha, red, green, blue));
-    }
+    public static Brush SolidColorBrushX(byte alpha, byte red, byte green, byte blue) => new SolidColorBrush(Color.FromArgb(alpha, red, green, blue));
 
     public static string PathStringX<T, TValue>(Expression<Func<T, TValue>> expr)
     {
@@ -343,12 +333,12 @@ public static class Wpfx
 
     public static Trigger TriggerX(DependencyProperty property, object value, Setter[]? setters = null)
     {
-        var trigger = new Trigger 
-        { 
+        var trigger = new Trigger
+        {
             Property = property,
-            Value = value 
+            Value = value
         };
-       
+
         foreach (var setter in setters ?? Array.Empty<Setter>())
         {
             trigger.Setters.Add(setter);
@@ -397,7 +387,7 @@ public static class Wpfx
         return trigger;
     }
 
-    public static BeginStoryboard BeginStoryboardX(Storyboard storyboard) 
+    public static BeginStoryboard BeginStoryboardX(Storyboard storyboard)
     {
         var beginStoryboard = new BeginStoryboard
         {
@@ -420,9 +410,9 @@ public static class Wpfx
     }
 
     public static DoubleAnimation DoubleAnimationX(
-        Duration duration, 
-        double? from = null, 
-        double? to = null, 
+        Duration duration,
+        double? from = null,
+        double? to = null,
         EasingFunctionBase? easingFunction = null,
         string? targetName = null,
         object? targetProperty = null)
@@ -478,5 +468,180 @@ public static class Wpfx
         }
 
         return factory;
+    }
+
+
+    //------------------------------------------------------------
+    // HOT RELOAD
+
+    private static readonly ConcurrentDictionary<ContentControl, HotReloadRegistration> s_hotReloadRegistrations = new();
+
+    public static bool IsAppReleaseConfiguration()
+    {
+        var assembly = Assembly.GetEntryAssembly();
+
+        var attr = assembly?.GetCustomAttribute<AssemblyConfigurationAttribute>();
+
+        string? configuration = attr?.Configuration;
+
+        return string.Equals(configuration, "Release", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static void AddHotReload(ContentControl host, Func<UIElement> build)
+    {
+        if (IsAppReleaseConfiguration()) return;
+
+        ArgumentNullException.ThrowIfNull(host);
+        ArgumentNullException.ThrowIfNull(build);
+
+        host.Dispatcher.VerifyAccess();
+
+        if (s_hotReloadRegistrations.ContainsKey(host))
+        {
+            return;
+        }
+
+        var registration = new HotReloadRegistration(host, build);
+
+        s_hotReloadRegistrations.TryAdd(host, registration);
+    }
+
+    public static void RemoveHotReload(ContentControl host)
+    {
+        if (IsAppReleaseConfiguration()) return;
+
+        ArgumentNullException.ThrowIfNull(host);
+
+        host.Dispatcher.VerifyAccess();
+
+        if (s_hotReloadRegistrations.TryGetValue(host, out var registration))
+        {
+            registration.Dispose();
+        }
+    }
+
+    private sealed class HotReloadRegistration : IDisposable
+    {
+        private readonly Application? _application;
+        private readonly ContentControl _host;
+        private readonly Func<UIElement> _build;
+        private int _disposed;
+        private int _refreshPending;
+
+        public Type DeclaringType { get; }
+
+        public HotReloadRegistration(ContentControl host, Func<UIElement> build)
+        {
+            _application = Application.Current;
+            _build = build;
+            _host = host;
+
+            DeclaringType = host.GetType();
+
+            _host.Unloaded += Host_Unloaded;
+            _host.Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
+
+            if (_host is Window window)
+            {
+                window.Closed += Window_Closed;
+            }
+
+            _application?.Exit += Application_Exit;
+        }
+
+        public void ScheduleRefresh()
+        {
+            if (Volatile.Read(ref _disposed) != 0 || Interlocked.Exchange(ref _refreshPending, 1) != 0)
+            {
+                return;
+            }
+
+            var dispatcher = _host.Dispatcher;
+            if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+            {
+                Interlocked.Exchange(ref _refreshPending, 0);
+                return;
+            }
+
+            dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(RefreshOnDispatcher));
+        }
+
+        public void Dispose()
+        {
+            _host.Dispatcher.VerifyAccess();
+
+            if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            {
+                return;
+            }
+
+            _host.Unloaded -= Host_Unloaded;
+            _host.Dispatcher.ShutdownStarted -= Dispatcher_ShutdownStarted;
+
+            if (_host is Window window)
+            {
+                window.Closed -= Window_Closed;
+            }
+
+            _application?.Exit -= Application_Exit;            
+
+            s_hotReloadRegistrations.TryRemove(_host, out _);
+        }
+
+        private void Host_Unloaded(object sender, RoutedEventArgs e)
+        {
+            Dispose();
+        }
+
+        private void Window_Closed(object? sender, EventArgs e)
+        {
+            Dispose();
+        }
+
+        private void Dispatcher_ShutdownStarted(object? sender, EventArgs e)
+        {
+            Dispose();
+        }
+
+        private void Application_Exit(object sender, ExitEventArgs e)
+        {
+            Dispose();
+        }
+
+        private void RefreshOnDispatcher()
+        {
+            Interlocked.Exchange(ref _refreshPending, 0);
+
+            if (Volatile.Read(ref _disposed) != 0)
+            {
+                return;
+            }
+
+            _host.Content = _build();
+        }
+    }
+
+    // Invoked by system
+    private static void ClearCache(Type[]? updatedTypes)
+    {
+    }
+
+    // Invoked by system
+    private static void UpdateApplication(Type[]? updatedTypes)
+    {
+        if (updatedTypes is null || updatedTypes.Length == 0)
+        {
+            return;
+        }
+
+        var registrations = s_hotReloadRegistrations.Values.ToArray();
+
+        foreach (var reg in registrations)
+        {
+            if (updatedTypes.Contains(reg.DeclaringType))
+            {
+                reg.ScheduleRefresh();
+            }
+        }
     }
 }

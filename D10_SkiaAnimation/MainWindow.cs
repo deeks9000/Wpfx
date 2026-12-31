@@ -42,7 +42,7 @@ public class MainWindow : Window
         return TextBlockX(
             configure: x => {
                 x.HorizontalAlignment = HorizontalAlignment.Center;
-                x.VerticalAlignment = VerticalAlignment.Center;                
+                x.VerticalAlignment = VerticalAlignment.Center;
                 x.Text = "Initialize...";
             }
         );
