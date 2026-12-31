@@ -8,10 +8,13 @@ This project demonstrates rebuilding the `MainWindow` UI while the application i
 
 ## WPFX Hot Reload hook
 
-The constructor first builds the window's initial content.
+Each constructor builds the initial content.
 
-`AddHotReload(this, Build)` opts-in to Hot Reload by registering the window instance and `Build()` method so WPFX can recreate its content when Visual Studio applies an edit.
+`AddHotReload(this, Build)` is the opt-in method for Hot Reload: it registers the `ContentControl` host and its `Build()` method with WPFX, allowing the host’s content to be recreated when Visual Studio applies an edit.
 
+`Window` and `UserControl` are valid hosts since they both derive from `ContentControl`.
+
+#### `MainWindow` constructor
 ```csharp
 public MainWindow()
 {

@@ -10,13 +10,15 @@ The navigation bar switches between **Home**, **Alpha**, **Bravo**, **Charlie**,
 
 Each of the **Alpha**, **Bravo**, **Charlie**, and **Delta** views also has a Home button that navigates directly to **Home** view.
 
-## WPFX Hot Reload hooks
+## WPFX Hot Reload hook
 
-The `ShellWindow` and each of the **Alpha**, **Bravo**, **Charlie**, and **Delta** views opt-in to Hot Reload with `AddHotReload(this, Build)`.
+Each constructor builds the initial content.
 
-This lets you apply an edit to the shell or to an individual view and see its UI rebuilt in the running app.
+`AddHotReload(this, Build)` is the opt-in method for Hot Reload: it registers the `ContentControl` host and its `Build()` method with WPFX, allowing the host’s content to be recreated when Visual Studio applies an edit.
 
-`ShellWindow` constructor:
+`Window` and `UserControl` are valid hosts since they both derive from `ContentControl`.
+
+#### `ShellWindow` constructor
 ```csharp
 public ShellWindow(IServiceProvider serviceProvider, INavigationService navigationService)
 {
@@ -33,7 +35,7 @@ public ShellWindow(IServiceProvider serviceProvider, INavigationService navigati
 }
 ```
 
-`AlphaView` constructor:
+#### `AlphaView` constructor
 ```csharp
  public AlphaView(AlphaViewModel vm, INavigationService navigationService)
  {
