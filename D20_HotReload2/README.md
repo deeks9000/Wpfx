@@ -1,15 +1,18 @@
 # D20 - Hot Reload 2: ShellWindow and multiple Views
 
-A WPFX Hot Reload demonstration app with a shell-window and multiple views.
-
+Demonstration app with Hot Reload. Shell-window application with multiple views built with WPFX.
 
 ## Purpose
 
-This project demonstrates Hot Reload in a single `ShellWindow` that hosts multiple navigable views. The navigation bar switches between Home, Alpha, Bravo, Charlie, and Delta; the back button returns to the previous view. Each of the Alpha, Bravo, Charlie, and Delta views also has a Home button.
+This project demonstrates Hot Reload in a single `ShellWindow` that hosts multiple navigable views.
+
+The navigation bar switches between **Home**, **Alpha**, **Bravo**, **Charlie**, and **Delta** views. The back button returns to the previous view.
+
+Each of the **Alpha**, **Bravo**, **Charlie**, and **Delta** views also has a Home button that navigates directly to **Home** view.
 
 ## WPFX Hot Reload hooks
 
-The `ShellWindow` and each of the Alpha, Bravo, Charlie, and Delta views opt-in to WPFX Hot Reload with `AddHotReload(this, Build)`. 
+The `ShellWindow` and each of the **Alpha**, **Bravo**, **Charlie**, and **Delta** views opt-in to Hot Reload with `AddHotReload(this, Build)`.
 
 This lets you apply an edit to the shell or to an individual view and see its UI rebuilt in the running app.
 
@@ -78,21 +81,21 @@ While the app is running under the debugger, the option **Apply on file save** c
 
 ## Hot Reload walkthrough
 
-1. Start `D20_HotReload2` with **F5**. The app opens to **Home**. Use the top navigation buttons to open **Alpha**, **Bravo**, **Charlie**, or **Delta**; use the back arrow to return through navigation history.
+1. Start `D20_HotReload2` with **F5**. The app opens to **Home**. Use the top navigation buttons to open **Alpha**, **Bravo**, **Charlie**, or **Delta**; use the back button to return through navigation history.
 2. Arrange the app and Visual Studio side by side with Windows 11 Snap Layouts:
    - Hover over the app window's **Maximize/Restore** button.
    - Choose the highlighted left/right split layout, then place the app on the left and Visual Studio on the right.
 3. In Visual Studio's **Output** pane (at bottom-left), select **Hot Reload** in the **Show output from** list.
 
-The app starts on Home. These screenshots show the snap layout and the app beside Visual Studio:
+The app starts on the **Home** view. The following screenshots show the Windows 11 left/right Snap Layout menu and the app snapped beside Visual Studio:
 
-![D20 Home window with the Windows 11 snap menu open](Images/img2.1.png)
+![D20 Home window with the Windows 11 left/right Snap Layout menu open](Images/img2.1.png)
 
 ![D20 Home window snapped beside Visual Studio](Images/img2.2.png)
 
 ### Hot Reload an individual view
 
-1. Select **Alpha** in the app's navigation bar.
+1. Navigate to **Alpha** view.
 2. In `Views\AlphaView.cs`, find `Build()` and change the background from `Brushes.Gold` to `Brushes.LightYellow`.
 3. Save using the **Save** icon or **Ctrl+S**. If **Apply on file save** is enabled, Hot Reload applies the edit automatically; otherwise, click the Hot Reload flame icon or press **Alt+F10**.
 4. Confirm the Alpha view changes color and the Hot Reload output reports **“Code changes were successfully applied.”**
@@ -103,19 +106,27 @@ The app starts on Home. These screenshots show the snap layout and the app besid
 
 ### Hot Reload the shell layout
 
-1. In `ShellWindow.cs`, find `BuildContentControl()` and uncomment `x.Margin = ThicknessX(20);`.
-2. Save and apply the change using the same workflow. The content area gains a margin. Rebuilding the shell creates a new content host, so the app returns to Home.
+1.  Select the `ShellWindow.cs` tab.
 
 ![ShellWindow before the content margin is applied](Images/img2.5.png)
+
+
+2. In `ShellWindow.cs`, find `BuildContentControl()` and uncomment `x.Margin = ThicknessX(20);`.
+3. Save and apply the UI change.
+    - The content area gains a margin.
+    - NOTE: Rebuilding the shell creates a new `ContentControl` host, so the app returns to **Home** view via the `Loaded` event.
 
 ![ShellWindow after Hot Reload applies the content margin](Images/img2.6.png)
 
 ### Hot Reload another view
 
-1. Select **Delta** in the navigation bar.
-2. In `Views\DeltaView.cs`, change the background from `Brushes.LimeGreen` to `Brushes.LightGreen`.
-3. Save and apply the change. The Delta view updates while the shell and navigation remain in place.
+1. Navigate to **Delta** view.
 
 ![Delta view with its original lime green background](Images/img2.7.png)
+
+2. In `Views\DeltaView.cs`, change the background from `Brushes.LimeGreen` to `Brushes.LightGreen`.
+3. Save and apply the UI change.
+    - The **Delta** view updates.
+    - The shell and navigation remain in place.
 
 ![Delta view with the updated light green background and Hot Reload output](Images/img2.8.png)
