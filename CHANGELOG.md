@@ -5,7 +5,8 @@ All notable changes to this project are documented here.
 ## 0.1.0-alpha.17 — 2026-12-31
 
 ### Highlights
-- Add `D19_HotReload`, a single-window WPF demo showing the `AddHotReload(this, Build)` opt-in and rebuilding window content after Visual Studio applies edits
+- Add `D19_HotReload`, a single-window demo showing the `AddHotReload(this, Build)` opt-in and rebuilding window content after Visual Studio applies edits
+- Add `D20_HotReload2`, a multi-view `ShellWindow` demo showing Hot Reload updates to the shell layout and individual views
 - Documentation for Hot Reload: setup with Visual Studio 2026, debugging options, walkthrough and screenshots
 
 ### Features

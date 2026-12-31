@@ -48,24 +48,26 @@ In Visual Studio 2026, open **Tools → Options → Debugging → .NET / C++ Hot
 
 ![Basic Visual Studio 2026 Hot Reload options](Images/img1.1.png)
 
-### Optional: apply Hot Reload on save
+### Optional: Hot Reload _Apply on file save_
 
-For the quickest feedback, also check **Apply on file save** on the same Options page. While the app is running under the debugger, saving an applicable code edit applies Hot Reload automatically. With this option off, save the edit and then click the **Hot Reload** flame icon (or press **Alt+F10**) to apply it.
+While the app is running under the debugger, the option **Apply on file save** controls how Visual Studio applies code edits:
+
+- **Unchecked:** Save your code edit, then click the **Hot Reload** flame icon or press **Alt+F10** to apply it.
+- **Checked:** Saving an applicable code edit applies it automatically.
 
 ![Visual Studio 2026 Hot Reload options with Apply on file save enabled](Images/img1.2.png)
 
 ## Hot Reload walkthrough
 
-1. Open `D19_HotReload` in Visual Studio and press **Start Debugging** (F5).
+1. Start `D19_HotReload` with **F5**. The app opens with its light green background.
 2. Arrange Visual Studio and the running app side by side using Windows 11 Snap Layouts:
-    - Hover over the app window's **Maximize/Restore** button.
-    - Choose the left-half layout from the snap menu.
-    - Place Visual Studio on the right.
-3. In Visual Studio's **Output** pane (bottom-left), select **Hot Reload** in the **Show output from** list. This keeps the Hot Reload messages separate from the noisier general Debug output.
+   - Hover over the app window's **Maximize/Restore** button.
+   - Choose the highlighted left/right split layout, then place the app on the left and Visual Studio on the right.
+3. In Visual Studio's **Output** pane (at bottom-left), select **Hot Reload** in the **Show output from** list.
 
 The first walkthrough screenshot shows the app, Visual Studio, the Windows 11 snap menu, and the Hot Reload output pane:
 
-![App and Visual Studio snapped side by side with the snap menu and Hot Reload output visible](Images/img2.1.png)
+![D19 app window with the highlighted left/right Snap Layout open and Visual Studio visible](Images/img2.1.png)
 
 4. In `MainWindow.cs`, find `Build()` and change the background assigned to `x.Background`. The initial version uses the light green brush:
 

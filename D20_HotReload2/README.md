@@ -1,0 +1,121 @@
+# D20 - Hot Reload 2: ShellWindow and multiple Views
+
+A WPFX Hot Reload demonstration app with a shell-window and multiple views.
+
+
+## Purpose
+
+This project demonstrates Hot Reload in a single `ShellWindow` that hosts multiple navigable views. The navigation bar switches between Home, Alpha, Bravo, Charlie, and Delta; the back button returns to the previous view. Each of the Alpha, Bravo, Charlie, and Delta views also has a Home button.
+
+## WPFX Hot Reload hooks
+
+The `ShellWindow` and each of the Alpha, Bravo, Charlie, and Delta views opt-in to WPFX Hot Reload with `AddHotReload(this, Build)`. 
+
+This lets you apply an edit to the shell or to an individual view and see its UI rebuilt in the running app.
+
+`ShellWindow` constructor:
+```csharp
+public ShellWindow(IServiceProvider serviceProvider, INavigationService navigationService)
+{
+    _serviceProvider = serviceProvider;
+    _navigationService = navigationService;
+
+    Width = 800;
+    Height = 500;
+    WindowStartupLocation = WindowStartupLocation.CenterScreen;
+    Title = "Demo 20 Hot Reload Views";
+    Content = Build();
+
+    AddHotReload(this, Build);
+}
+```
+
+`AlphaView` constructor:
+```csharp
+ public AlphaView(AlphaViewModel vm, INavigationService navigationService)
+ {
+     _vm = vm;
+     _navigationService = navigationService;
+
+     DataContext = _vm;
+     Content = Build();
+
+     AddHotReload(this, Build);
+ }
+```
+
+## Requirements
+
+- Windows
+- .NET 10 SDK
+- Visual Studio 2026
+
+## Open and run in Visual Studio 2026
+
+1. Open the `Wpfx` solution in Visual Studio 2026.
+2. In **Solution Explorer**, right-click **D20_HotReload2** and select **Set as Startup Project**.
+3. Press **F5** or select **Start Debugging** to build and launch the app.
+
+## Hot Reload Options
+
+In Visual Studio 2026, open **Tools → Options → Debugging → .NET / C++ Hot Reload**.
+
+- Make sure **Enable Hot Reload** is checked.
+- **Logging verbosity** can stay at **Minimal** to keep the Hot Reload output easier to scan.
+- The **Automatically apply changes on continue** and **Warn about stale code** options are marked **Native only**; they are not required for this WPF/.NET walkthrough.
+- **Enable when not debugging** is optional; this walkthrough starts the app under the debugger.
+
+![Basic Visual Studio 2026 Hot Reload options](Images/img1.1.png)
+
+### Optional: Hot Reload _Apply on file save_
+
+While the app is running under the debugger, the option **Apply on file save** controls how Visual Studio applies code edits:
+
+- **Unchecked:** Save your code edit, then click the **Hot Reload** flame icon or press **Alt+F10** to apply it.
+- **Checked:** Saving an applicable code edit applies it automatically.
+
+![Visual Studio 2026 Hot Reload options with Apply on file save enabled](Images/img1.2.png)
+
+## Hot Reload walkthrough
+
+1. Start `D20_HotReload2` with **F5**. The app opens to **Home**. Use the top navigation buttons to open **Alpha**, **Bravo**, **Charlie**, or **Delta**; use the back arrow to return through navigation history.
+2. Arrange the app and Visual Studio side by side with Windows 11 Snap Layouts:
+   - Hover over the app window's **Maximize/Restore** button.
+   - Choose the highlighted left/right split layout, then place the app on the left and Visual Studio on the right.
+3. In Visual Studio's **Output** pane (at bottom-left), select **Hot Reload** in the **Show output from** list.
+
+The app starts on Home. These screenshots show the snap layout and the app beside Visual Studio:
+
+![D20 Home window with the Windows 11 snap menu open](Images/img2.1.png)
+
+![D20 Home window snapped beside Visual Studio](Images/img2.2.png)
+
+### Hot Reload an individual view
+
+1. Select **Alpha** in the app's navigation bar.
+2. In `Views\AlphaView.cs`, find `Build()` and change the background from `Brushes.Gold` to `Brushes.LightYellow`.
+3. Save using the **Save** icon or **Ctrl+S**. If **Apply on file save** is enabled, Hot Reload applies the edit automatically; otherwise, click the Hot Reload flame icon or press **Alt+F10**.
+4. Confirm the Alpha view changes color and the Hot Reload output reports **“Code changes were successfully applied.”**
+
+![Alpha view with its original gold background](Images/img2.3.png)
+
+![Alpha view with the updated light yellow background and Hot Reload output](Images/img2.4.png)
+
+### Hot Reload the shell layout
+
+1. In `ShellWindow.cs`, find `BuildContentControl()` and uncomment `x.Margin = ThicknessX(20);`.
+2. Save and apply the change using the same workflow. The content area gains a margin. Rebuilding the shell creates a new content host, so the app returns to Home.
+
+![ShellWindow before the content margin is applied](Images/img2.5.png)
+
+![ShellWindow after Hot Reload applies the content margin](Images/img2.6.png)
+
+### Hot Reload another view
+
+1. Select **Delta** in the navigation bar.
+2. In `Views\DeltaView.cs`, change the background from `Brushes.LimeGreen` to `Brushes.LightGreen`.
+3. Save and apply the change. The Delta view updates while the shell and navigation remain in place.
+
+![Delta view with its original lime green background](Images/img2.7.png)
+
+![Delta view with the updated light green background and Hot Reload output](Images/img2.8.png)
