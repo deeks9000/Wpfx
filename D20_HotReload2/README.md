@@ -89,9 +89,11 @@ While the app is running under the debugger, the option **Apply on file save** c
    - Choose the highlighted left/right split layout, then place the app on the left and Visual Studio on the right.
 3. In Visual Studio's **Output** pane (at bottom-left), select **Hot Reload** in the **Show output from** list.
 
-The app starts on the **Home** view. The following screenshots show the Windows 11 left/right Snap Layout menu and the app snapped beside Visual Studio:
+The app starts on the `ShellWindow`, and navigates to the **Home** view by default. The following screenshot shows the Windows 11 left/right Snap Layout menu:
 
 ![D20 Home window with the Windows 11 left/right Snap Layout menu open](Images/img2.1.png)
+
+The app window snapped beside the Visual Studio window:
 
 ![D20 Home window snapped beside Visual Studio](Images/img2.2.png)
 
