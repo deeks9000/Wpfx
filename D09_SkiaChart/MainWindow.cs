@@ -74,7 +74,7 @@ public class MainWindow : Window
 
         canvas.DrawPoints(SKPointMode.Polygon, points, paint);
     }
-        
+
     private void GenerateChart()
     {
         // Simple cosine, 4 Hz --> 4 cycles in 1 second

@@ -20,6 +20,7 @@ public class MainWindow : Window
     public MainWindow(MainViewModel vm)
     {
         _vm = vm;
+        _vm.PropertyChanged += ViewModel_PropertyChanged;
 
         DataContext = _vm;
         Title = "Demo 16 Dynamic Content";
@@ -27,10 +28,8 @@ public class MainWindow : Window
         Width = 800;
         Height = 500;
         Content = Build();
-       
-        _vm.PropertyChanged += ViewModel_PropertyChanged;
 
-        _vm.Protocol = ProtocolType.Tcp;
+        UpdateUI_ProtocolContent(_vm.Protocol);
     }
 
     private UIElement Build()
@@ -79,7 +78,7 @@ public class MainWindow : Window
                 )
             ]
         );
-    }   
+    }
 
     private UIElement BuildTcpLayout()
     {
@@ -266,7 +265,7 @@ public class MainWindow : Window
             ]
         );
     }
-       
+
     private UIElement BuildSerialLayout()
     {
         return GridX(
@@ -414,7 +413,7 @@ public class MainWindow : Window
             ]
         );
     }
-   
+
     private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
@@ -428,7 +427,7 @@ public class MainWindow : Window
 
     //--------------------------------------------------------------------------------------------------------
     // UI Updates
-   
+
     private void UpdateUI_ProtocolContent(ProtocolType protocol)
     {
         switch (protocol)

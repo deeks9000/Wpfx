@@ -34,7 +34,7 @@ public class MainWindow : Window
                             _txtInfo?.Text = $"Count: {_count}";
                         };
                     }
-                ),               
+                ),
                 TextBlockX(
                     configure: x => {
                         _txtInfo = x;

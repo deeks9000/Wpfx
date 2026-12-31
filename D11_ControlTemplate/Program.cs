@@ -45,7 +45,7 @@ public static class Program
             visualTree: visualTree,
             triggers: [
                 TriggerX(
-                    property: UIElement.IsMouseOverProperty, 
+                    property: UIElement.IsMouseOverProperty,
                     value: true,
                     setters: [
                         SetterX(Border.BackgroundProperty, StringBrushX("#66BBEE"), targetName: "PART_Border"),
@@ -53,7 +53,7 @@ public static class Program
                     ]
                 ),
                 TriggerX(
-                    property: Button.IsPressedProperty, 
+                    property: Button.IsPressedProperty,
                     value: true,
                     setters: [
                         SetterX(Border.BackgroundProperty, Brushes.Black, targetName: "PART_Border"),

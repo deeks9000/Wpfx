@@ -10,7 +10,7 @@ public class MainViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     private string _text = string.Empty;
-    
+
     public MainViewModel()
     {
         Text = "The quick brown fox jumps over the lazy dog.";

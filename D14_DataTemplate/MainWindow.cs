@@ -182,7 +182,7 @@ public class MainWindow : Window
             ]
         );
     }
-       
+
     private DataTemplate BuildPersonDataTemplate()
     {
         var visualTree = FrameworkElementFactoryX<Border>(

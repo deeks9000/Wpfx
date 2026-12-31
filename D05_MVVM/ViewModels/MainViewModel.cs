@@ -168,7 +168,7 @@ public class MainViewModel : INotifyPropertyChanged
             _nameIndex++;
         }
         else if (residue == 1)
-        { 
+        {
             MiddleName = txt;
             _nameIndex++;
         }
@@ -176,7 +176,7 @@ public class MainViewModel : INotifyPropertyChanged
         {
             LastName = txt;
             _nameIndex = 0;
-        }        
+        }
 
         Text = string.Empty;
     }
@@ -187,5 +187,5 @@ public class MainViewModel : INotifyPropertyChanged
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }    
+    }
 }

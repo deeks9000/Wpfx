@@ -25,10 +25,11 @@ public class NavigationService : INavigationService, INotifyPropertyChanged
 
     public void SetHost(ContentControl host)
     {
-        _viewHost = host;
+        ArgumentNullException.ThrowIfNull(host);
 
-        if (host.Content is FrameworkElement initialView)
-            _currentViewType = initialView.GetType();
+        _viewHost = host;
+        _history.Clear();
+        _currentViewType = (host.Content as FrameworkElement)?.GetType();
     }
 
     public async Task NavigateToAsync(Type viewType, object? parameter = null)

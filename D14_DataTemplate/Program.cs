@@ -20,5 +20,5 @@ public static class Program
         var win = provider.GetRequiredService<MainWindow>();
 
         app.Run(win);
-    }   
+    }
 }

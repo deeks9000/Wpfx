@@ -18,6 +18,7 @@ public class MainWindow : Window
     public MainWindow(MainViewModel vm)
     {
         _vm = vm;
+        _vm.PropertyChanged += ViewModel_PropertyChanged;
 
         DataContext = _vm;
         Title = "Demo 18 Canvas";
@@ -25,12 +26,10 @@ public class MainWindow : Window
         Width = 800;
         Height = 500;
         Content = Build();
-
-        _vm.PropertyChanged += ViewModel_PropertyChanged; 
     }
 
     private UIElement Build()
-    {        
+    {
         return CanvasX(
             children: [
                  BuildPolyline(),
@@ -81,7 +80,7 @@ public class MainWindow : Window
         x.SetBinding(Canvas.LeftProperty, BindingX(b => {
             b.Path = PropertyPathX(nameof(MainViewModel.Left1));
             b.Mode = BindingMode.TwoWay;
-        }));        
+        }));
         x.SetBinding(Canvas.TopProperty, BindingX(b => {
             b.Path = PropertyPathX(nameof(MainViewModel.Top1));
             b.Mode = BindingMode.TwoWay;
