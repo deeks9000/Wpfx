@@ -199,11 +199,11 @@ public static class Wpfx
     public static CornerRadius CornerRadiusX(double uniformRadius) => new CornerRadius(uniformRadius);
 
     public static CornerRadius CornerRadiusX(double topLeft, double topRight, double bottomRight, double bottomLeft) => new CornerRadius(topLeft, topRight, bottomRight, bottomLeft);
-    
+
     public static Thickness ThicknessX(double length) => new Thickness(length);
 
     public static Thickness ThicknessX(double left, double top, double right, double bottom) => new Thickness(left, top, right, bottom);
-    
+
     public static Point PointX(double x, double y) => new Point(x, y);
 
     public static ScaleTransform ScaleTransformX(double scaleX, double scaleY) => new ScaleTransform(scaleX, scaleY);
@@ -583,7 +583,7 @@ public static class Wpfx
                 window.Closed -= Window_Closed;
             }
 
-            _application?.Exit -= Application_Exit;            
+            _application?.Exit -= Application_Exit;
 
             s_hotReloadRegistrations.TryRemove(_host, out _);
         }

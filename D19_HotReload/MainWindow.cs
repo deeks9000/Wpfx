@@ -72,7 +72,7 @@ public class MainWindow : Window
     private Brush BuildLinearGradientBrush()
     {
         var x = new LinearGradientBrush();
-        x.StartPoint = new Point( 0, 0 );
+        x.StartPoint = new Point(0, 0);
         x.EndPoint = new Point(0, 1);
         x.GradientStops = new GradientStopCollection([
             new GradientStop(color: Colors.Red, offset: 0.0),

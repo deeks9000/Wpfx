@@ -11,7 +11,7 @@ public class BravoViewModel : INotifyPropertyChanged
 
     public BravoViewModel()
     {
-        Text = "Boba Fett";
+        Text = "Rio Bravo";
     }
 
     //---------------------------------------------
